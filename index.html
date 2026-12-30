@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>我的 GitHub 總覽 — r381893</title>
+  <meta name="description" content="r381893 的 GitHub 專案書架總覽：共 12 個公開網頁專案（5 個使用中、3 個學習、4 個小遊戲），點擊書背即看說明與開啟網頁。"/>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='88'>📚</text></svg>"/>
+  <link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+  <div class="page">
+    <!-- 頂部書架標題區 -->
+    <header class="hero" id="top">
+      <h1>我的 GitHub 總覽</h1>
+      <p id="hero-summary" class="subtitle"></p>
+    </header>
+
+    <!-- 互動直排書背書架區 -->
+    <section class="shelf-stage" aria-label="專案書架">
+      <div class="shelf-scroll">
+        <div id="bookshelf-groups" class="shelf-groups"></div>
+        <div class="shelf-plank" aria-hidden="true"></div>
+        <div id="bookshelf-labels" class="shelf-labels"></div>
+      </div>
+    </section>
+
+    <!-- 快速篩選列 -->
+    <nav class="filter-bar" aria-label="專案分類篩選">
+      <button class="filter-chip active" data-cat="all">全部（12）</button>
+      <button class="filter-chip active-red" data-cat="active">使用中（5）</button>
+      <button class="filter-chip active-green" data-cat="learning">學習（3）</button>
+      <button class="filter-chip active-brown" data-cat="games">小遊戲（4）</button>
+    </nav>
+
+    <!-- 專案詳細說明區（依三大類分區呈現） -->
+    <main id="details-root" class="details-root"></main>
+
+    <footer class="footer">
+      <span>© r381893 ・ GitHub Pages 個人專案總覽書架</span>
+      <div class="footer-links">
+        <a href="https://github.com/r381893" target="_blank" rel="noopener noreferrer">GitHub 主頁 ↗</a>
+        <a href="#top">回到書架 ↑</a>
+      </div>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

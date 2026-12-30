@@ -1,0 +1,458 @@
+/* ============================================================================
+   我的 GitHub 總覽 — 互動直排書背書架風格（r381893.github.io）
+   忠實還原清新藍灰紙感底色＋紅／綠／棕三區書架＋立體書頂＋點擊跳轉說明卡
+   ============================================================================ */
+
+:root {
+  --bg: #dfe7ec;
+  --card-bg: #f6f9fb;
+  --card-border: #cbd6de;
+  --ink: #16181d;
+  --ink-muted: #4b5563;
+  --shelf-bar: #121316;
+
+  /* 書背三色系 */
+  --red: #d4311c;
+  --red-top: #e25d49;
+  --red-soft: rgba(212, 49, 28, 0.12);
+
+  --green: #336647;
+  --green-top: #558567;
+  --green-soft: rgba(51, 102, 71, 0.13);
+
+  --brown: #8a5116;
+  --brown-top: #a7743f;
+  --brown-soft: rgba(138, 81, 22, 0.13);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.65;
+  min-height: 100vh;
+}
+
+.page {
+  max-width: 1020px;
+  margin: 0 auto;
+  padding: 56px 28px 72px;
+}
+
+/* ==================== HERO ==================== */
+.hero {
+  margin-bottom: 34px;
+}
+
+.hero h1 {
+  font-size: clamp(2.1rem, 4.4vw, 3.05rem);
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  margin-bottom: 12px;
+}
+
+.subtitle {
+  font-size: 1.04rem;
+  color: #2b313a;
+  max-width: 600px;
+}
+
+/* ==================== BOOKSHELF ==================== */
+.shelf-stage {
+  margin-bottom: 44px;
+}
+
+.shelf-scroll {
+  width: 100%;
+  overflow-x: auto;
+  padding-top: 22px; /* 預留書本 hover 向上抽出的空間 */
+  padding-bottom: 6px;
+}
+
+.shelf-groups {
+  display: flex;
+  align-items: flex-end;
+  gap: 44px;
+  min-width: 820px;
+  padding: 0 4px;
+}
+
+.shelf-cluster {
+  display: flex;
+  align-items: flex-end;
+  gap: 5px;
+}
+
+.book-spine {
+  position: relative;
+  width: 60px;
+  border: none;
+  border-radius: 6px 6px 0 0;
+  cursor: pointer;
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding-top: 20px;
+  padding-bottom: 14px;
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), filter 0.18s ease, box-shadow 0.22s ease;
+  box-shadow: inset -4px 0 8px rgba(0, 0, 0, 0.12), inset 2px 0 4px rgba(255, 255, 255, 0.12);
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+/* 3D 書頂斜切條 */
+.book-spine::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 11px;
+  border-radius: 6px 6px 0 0;
+}
+
+.book-spine.theme-active {
+  background: var(--red);
+}
+.book-spine.theme-active::before {
+  background: var(--red-top);
+}
+
+.book-spine.theme-learning {
+  background: var(--green);
+}
+.book-spine.theme-learning::before {
+  background: var(--green-top);
+}
+
+.book-spine.theme-games {
+  background: var(--brown);
+}
+.book-spine.theme-games::before {
+  background: var(--brown-top);
+}
+
+.book-spine:hover,
+.book-spine:focus-visible {
+  transform: translateY(-14px);
+  filter: brightness(1.07);
+  box-shadow: 0 14px 24px rgba(15, 23, 42, 0.22);
+  outline: none;
+  z-index: 3;
+}
+
+.book-title-vert {
+  writing-mode: vertical-rl;
+  text-orientation: upright;
+  font-size: 1.04rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  line-height: 1.1;
+  color: #fff;
+  user-select: none;
+}
+
+.book-new-dot {
+  position: absolute;
+  bottom: 9px;
+  font-size: 0.62rem;
+  font-weight: 900;
+  letter-spacing: 0.05em;
+  background: rgba(255, 255, 255, 0.24);
+  color: #fff;
+  padding: 2px 5px;
+  border-radius: 4px;
+}
+
+/* 厚實黑色書架底座條 */
+.shelf-plank {
+  min-width: 820px;
+  height: 13px;
+  background: var(--shelf-bar);
+  border-radius: 2px;
+}
+
+/* 書架下方分區標籤 */
+.shelf-labels {
+  display: flex;
+  gap: 44px;
+  min-width: 820px;
+  padding: 12px 4px 0;
+}
+
+.shelf-label-col {
+  display: flex;
+  flex-direction: column;
+}
+
+.shelf-label-title {
+  font-size: 1.02rem;
+  font-weight: 900;
+  color: var(--ink);
+}
+
+.shelf-label-sub {
+  font-size: 0.88rem;
+  color: var(--ink-muted);
+}
+
+/* ==================== FILTER BAR ==================== */
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 26px;
+}
+
+.filter-chip {
+  border: 1.5px solid var(--card-border);
+  background: rgba(255, 255, 255, 0.65);
+  color: var(--ink);
+  padding: 7px 15px;
+  border-radius: 99px;
+  font-size: 0.88rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+
+.filter-chip:hover {
+  background: #fff;
+  border-color: var(--ink);
+}
+
+.filter-chip.active {
+  background: var(--ink);
+  color: #fff;
+  border-color: var(--ink);
+}
+
+/* ==================== DETAILS SECTION ==================== */
+.details-root {
+  display: flex;
+  flex-direction: column;
+  gap: 34px;
+}
+
+.cat-section-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  border-bottom: 2px solid rgba(22, 24, 29, 0.14);
+  padding-bottom: 8px;
+  margin-bottom: 16px;
+}
+
+.cat-section-title {
+  font-size: 1.25rem;
+  font-weight: 900;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.cat-swatch {
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  display: inline-block;
+}
+.cat-swatch.active { background: var(--red); }
+.cat-swatch.learning { background: var(--green); }
+.cat-swatch.games { background: var(--brown); }
+
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+
+.project-card {
+  background: var(--card-bg);
+  border: 1.5px solid var(--card-border);
+  border-radius: 14px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+  transition: transform 0.18s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+  scroll-margin-top: 28px;
+}
+
+.project-card.theme-active { border-left: 5px solid var(--red); }
+.project-card.theme-learning { border-left: 5px solid var(--green); }
+.project-card.theme-games { border-left: 5px solid var(--brown); }
+
+.project-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 26px rgba(15, 23, 42, 0.08);
+}
+
+.project-card.highlight-pulse {
+  animation: cardPulse 1.5s ease;
+}
+
+@keyframes cardPulse {
+  0% { box-shadow: 0 0 0 0 rgba(22, 24, 29, 0.45); transform: scale(1.015); }
+  45% { box-shadow: 0 0 0 10px rgba(22, 24, 29, 0.06); transform: scale(1.015); }
+  100% { box-shadow: none; transform: none; }
+}
+
+.card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.card-title-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.project-card h3 {
+  font-size: 1.18rem;
+  font-weight: 900;
+}
+
+.badge-new {
+  font-size: 0.7rem;
+  font-weight: 900;
+  padding: 2px 7px;
+  border-radius: 99px;
+  background: var(--green);
+  color: #fff;
+}
+
+.cat-tag {
+  font-size: 0.74rem;
+  font-weight: 800;
+  padding: 3px 9px;
+  border-radius: 99px;
+  white-space: nowrap;
+}
+.cat-tag.active { background: var(--red-soft); color: var(--red); }
+.cat-tag.learning { background: var(--green-soft); color: var(--green); }
+.cat-tag.games { background: var(--brown-soft); color: var(--brown); }
+
+.repo-slug {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.8rem;
+  color: var(--ink-muted);
+  margin-top: 2px;
+}
+
+.card-desc {
+  font-size: 0.93rem;
+  color: #2f3742;
+}
+
+.card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.btn-open,
+.btn-repo,
+.btn-back-top {
+  text-decoration: none;
+  font-weight: 800;
+  font-size: 0.86rem;
+  padding: 8px 15px;
+  border-radius: 9px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  transition: all 0.15s ease;
+}
+
+.btn-open {
+  background: var(--ink);
+  color: #fff;
+}
+.btn-open:hover {
+  opacity: 0.88;
+  transform: translateY(-1px);
+}
+
+.btn-repo {
+  background: #fff;
+  color: var(--ink);
+  border: 1.5px solid var(--card-border);
+}
+.btn-repo:hover {
+  border-color: var(--ink);
+}
+
+.btn-back-top {
+  margin-left: auto;
+  color: var(--ink-muted);
+  font-size: 0.8rem;
+  padding: 6px 8px;
+}
+.btn-back-top:hover {
+  color: var(--ink);
+}
+
+/* ==================== FOOTER ==================== */
+.footer {
+  margin-top: 56px;
+  padding-top: 20px;
+  border-top: 1.5px solid rgba(22, 24, 29, 0.14);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-size: 0.86rem;
+  color: var(--ink-muted);
+}
+
+.footer-links {
+  display: flex;
+  gap: 16px;
+}
+.footer-links a {
+  color: var(--ink);
+  font-weight: 700;
+  text-decoration: none;
+}
+.footer-links a:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 760px) {
+  .page {
+    padding: 34px 16px 56px;
+  }
+  .cards-grid {
+    grid-template-columns: 1fr;
+  }
+  .book-spine {
+    width: 52px;
+  }
+  .shelf-groups,
+  .shelf-plank,
+  .shelf-labels {
+    min-width: 740px;
+  }
+}
